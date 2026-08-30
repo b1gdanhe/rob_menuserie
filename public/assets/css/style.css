@@ -743,11 +743,9 @@ html{
 .about-content p{
     color:#080808;
     line-height:1.9;
-    margin-bottom:20px;
     font-size:17px;
-    line-height:1.9;
     font-weight:400;
-    margin-bottom:22px;
+    margin-bottom:16px;
     max-width:680px;
     letter-spacing:0.2px;
 }
