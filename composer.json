@@ -1,0 +1,17 @@
+{
+    "name": "robmenuiserie/site",
+    "type": "project",
+    "minimum-stability": "stable",
+    "require": {
+        "slim/slim": "^4",
+        "slim/psr7": "^1",
+        "slim/twig-view": "^3",
+        "vlucas/phpdotenv": "^5",
+        "slim/csrf": "^1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

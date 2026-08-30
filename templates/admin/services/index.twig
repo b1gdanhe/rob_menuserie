@@ -1,0 +1,53 @@
+{% extends 'admin/layout.twig' %}
+{% block title %}Services{% endblock %}
+{% block content %}
+
+<div class="admin-topbar">
+    <h2>Services</h2>
+    <a href="/admin/services/new" class="btn">+ Nouveau service</a>
+</div>
+
+<div class="admin-card" style="padding:0;">
+    {% if services is empty %}
+        <p class="empty-state">Aucun service pour l'instant.</p>
+    {% else %}
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Titre</th>
+                <th>Ordre</th>
+                <th>Statut</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for service in services %}
+            <tr>
+                <td>{% if service.image %}<img src="/uploads/portfolio/{{ service.image }}" alt=""> {% endif %}</td>
+                <td>{{ service.title }}</td>
+                <td>{{ service.sort_order }}</td>
+                <td>
+                    {% if service.active %}
+                        <span class="badge badge-active">Actif</span>
+                    {% else %}
+                        <span class="badge badge-inactive">Masqué</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/admin/services/{{ service.id }}/edit" class="btn btn-sm btn-outline">Modifier</a>
+                    <form method="post" action="/admin/services/{{ service.id }}/delete" style="display:inline;"
+                          onsubmit="return confirm('Supprimer ce service ?');">
+                        <input type="hidden" name="csrf_name" value="{{ csrf_name }}">
+                        <input type="hidden" name="csrf_value" value="{{ csrf_value }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+{% endblock %}

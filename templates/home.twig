@@ -1,0 +1,284 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+
+<!-- ================= LOADER ================= -->
+<div id="loader">
+    <div class="loader-content">
+        <div class="loader-logo"><i class="fa-solid fa-tree"></i></div>
+        <h2>{{ settings.brand_prefix }}<span>{{ settings.brand_suffix }}</span></h2>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+</div>
+
+{% include 'partials/nav.twig' %}
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+
+    <div class="container hero-content">
+        <div class="hero-badge fade-up">
+            <i class="fa-solid fa-shield-halved"></i>
+            Artisan Menuisier depuis {{ settings.since_year }}
+        </div>
+
+        <h1 class="fade-up delay-1">
+            L&rsquo;Art du Bois <span>au Service</span><br>
+            de Votre Intérieur
+        </h1>
+
+        <p class="fade-up delay-2">
+            Menuiserie sur mesure, fabrication moderne, artisanale et industrielle. Pose professionnelle.
+            Nous transformons le bois noble en créations uniques qui subliment vos espaces.
+        </p>
+
+        <div class="hero-buttons fade-up delay-3">
+            <a href="#portfolio" class="btn-primary">Découvrir nos Réalisations</a>
+            <a href="#contact" class="btn-secondary">Demander un Devis</a>
+        </div>
+
+        <div class="hero-stats fade-up delay-4">
+            <div class="stat-card">
+                <h3><span class="stat-icon">&#9678;</span> {{ settings.stat_years }}</h3>
+                <span>Années d'expériences</span>
+            </div>
+            <div class="stat-card">
+                <h3><span class="stat-icon">&#9678;</span> {{ settings.stat_clients }}</h3>
+                <span>Clients Satisfaits</span>
+            </div>
+            <div class="stat-card">
+                <h3><span class="stat-icon">&#9678;</span> {{ settings.stat_custom_percent }}</h3>
+                <span>Sur Mesure</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+    <div class="container about-container">
+        <div class="about-image fade-left">
+            <img src="/assets/images/wood1.webp" alt="Menuisier au travail">
+            <div class="about-frame"></div>
+            <div class="floating-card">
+                <h3>{{ settings.stat_years }}</h3>
+                <p>Années d&rsquo;expertise en menuiserie artisanale</p>
+            </div>
+        </div>
+
+        <div class="about-content fade-right">
+            <div class="section-badge">
+                <span class="badge-dot"></span>
+                <b>NOTRE HISTOIRE</b>
+                <i class="fa-solid fa-certificate"></i>
+            </div>
+
+            <h2>
+                Une Passion pour le Bois,<br>
+                <span>Transmise de Génération</span><br>
+                en Génération
+            </h2>
+
+            <p>Depuis {{ settings.since_year }}, notre atelier familial perpétue l&rsquo;art de la menuiserie avec passion, précision et innovation.</p>
+            <p>Chaque projet est conçu sur mesure afin d&rsquo;offrir une création unique adaptée à votre espace et à vos besoins.</p>
+
+            <div class="about-values">
+                <div class="value-box">
+                    <div class="icon">&#9874;</div>
+                    <div>
+                        <h4>Savoir-Faire Artisanal-Moderne</h4>
+                        <p>Des finitions haut de gamme réalisées à la main.</p>
+                    </div>
+                </div>
+                <div class="value-box">
+                    <div class="icon">&#127807;</div>
+                    <div>
+                        <h4>Bois Naturel</h4>
+                        <p>Des matériaux nobles issus de forêts durables.</p>
+                    </div>
+                </div>
+                <div class="value-box">
+                    <div class="icon">&#10004;</div>
+                    <div>
+                        <h4>Garantie 10 Ans</h4>
+                        <p>Une qualité durable sur toutes nos réalisations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#services" class="about-btn">Découvrir nos Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="services-header">
+            <div class="section-badge">
+                <span class="badge-dot"></span>
+                <b>NOS SERVICES</b>
+            </div>
+            <h2>Des Solutions Complètes<br><span>pour Tous Vos Projets</span></h2>
+            <p>De la conception à la pose, nous maîtrisons l&rsquo;ensemble des métiers de la menuiserie pour vous offrir un service clé en main d&rsquo;exception.</p>
+        </div>
+
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <img src="/uploads/portfolio/{{ service.image }}" alt="{{ service.title }}">
+                <div class="service-overlay"></div>
+                <div class="service-icon">{{ service.icon }}</div>
+                <div class="service-content">
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description }}</p>
+                    <a href="#contact" class="service-link">En savoir plus <span>&rarr;</span></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="services-btn">
+            <a href="#portfolio" class="about-btn">Découvrir nos Réalisations</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= REALISATIONS ================= -->
+<section class="portfolio" id="portfolio">
+    <div class="container">
+        <div class="portfolio-header">
+            <div class="section-badge">
+                <span class="badge-dot"></span>
+                <b>NOS RÉALISATIONS</b>
+            </div>
+            <h2>Des Créations <span>Qui Parlent</span></h2>
+            <p>Découvrez quelques-unes de nos réalisations, reflet de notre savoir-faire artisanal et moderne de notre passion pour le bois.</p>
+        </div>
+
+        <div class="portfolio-filters">
+            <button class="active" data-filter="all">Tous</button>
+            {% for category in portfolioCategories %}
+            <button data-filter="{{ category }}">{{ categoryLabels[category]|default(category|capitalize) }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="portfolio-grid">
+            {% for item in portfolioItems %}
+            <div class="portfolio-card" data-category="{{ item.category }}">
+                <img src="/uploads/portfolio/{{ item.image }}" alt="{{ item.title }}">
+                <div class="view-btn" onclick="openLightbox(this)">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <div class="portfolio-overlay"></div>
+                <div class="portfolio-content">
+                    <span>{{ categoryLabels[item.category]|default(item.category|capitalize) }}</span>
+                    <h3>{{ item.title }}</h3>
+                    <div class="portfolio-description">{{ item.description }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="process">
+    <div class="container">
+        <div class="section-badge">
+            <span class="badge-dot"></span>
+            <b>NOTRE MÉTHODE</b>
+        </div>
+        <div class="section-title">
+            <h2>Un processus <span>simple</span> transparent et<br> rigoureux</h2>
+            <p>De la première rencontre à la livraison finale, nous vous accompagnons avec clarté et professionnalisme à chaque étape.</p>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-card">
+                <span class="step-number">01</span>
+                <div class="process-icon">&#128172;</div>
+                <h3>Consultation</h3>
+                <p>Rencontre gratuite pour comprendre vos besoins, vos envies et les contraintes de votre espace.</p>
+            </div>
+            <div class="process-card">
+                <span class="step-number">02</span>
+                <div class="process-icon">&#128736;</div>
+                <h3>Conception</h3>
+                <p>Plans détaillés et modélisation de votre projet pour visualiser chaque détail.</p>
+            </div>
+            <div class="process-card">
+                <span class="step-number">03</span>
+                <div class="process-icon">&#128296;</div>
+                <h3>Fabrication</h3>
+                <p>Réalisation artisanale dans notre atelier avec contrôle qualité rigoureux.</p>
+            </div>
+            <div class="process-card">
+                <span class="step-number">04</span>
+                <div class="process-icon">&#10004;</div>
+                <h3>Pose &amp; Livraison</h3>
+                <p>Installation soignée et livraison finale avec accompagnement complet.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials" id="testimonials">
+    <div class="container">
+        <div class="section-badge center-badge">
+            <span class="badge-dot"></span>
+            <b>TEMOIGNAGES</b>
+        </div>
+        <div class="section-header">
+            <h2>Ce Que Disent <span>Nos Clients</span></h2>
+            <p>La satisfaction de nos clients est au c&oelig;ur de notre métier. Découvrez leurs expériences après avoir travaillé avec nous.</p>
+        </div>
+
+        <div class="testimonials-grid">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                <div class="stars">{{ testimonial.stars }}</div>
+                <p>{{ testimonial.content }}</p>
+                <div class="client">
+                    {% if testimonial.image %}
+                    <img src="/uploads/portfolio/{{ testimonial.image }}" alt="Photo de {{ testimonial.client_name }}">
+                    {% endif %}
+                    <div>
+                        <h4>{{ testimonial.client_name }}</h4>
+                        <span>{{ testimonial.client_role }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="cta">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="container cta-container">
+        <h2>Prêt à Donner Vie à<br><span>Votre Projet en Bois ?</span></h2>
+        <p>Contactez-nous dès aujourd'hui pour une consultation gratuite. Nos experts sont à votre écoute pour concrétiser vos envies.</p>
+        <div class="cta-buttons">
+            <a href="#contact" class="btn-primary">Demander un Devis Gratuit &rarr;</a>
+            {% if settings.phone_1 %}
+            <a href="tel:{{ settings.phone_1|replace({' ': ''}) }}" class="btn-call">&#9742; {{ settings.phone_1 }}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% include 'partials/contact.twig' %}
+{% include 'partials/footer.twig' %}
+{% include 'partials/lightbox.twig' %}
+
+<button id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+{% endblock %}

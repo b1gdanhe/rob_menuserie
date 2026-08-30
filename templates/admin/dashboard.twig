@@ -1,0 +1,34 @@
+{% extends 'admin/layout.twig' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+
+<div class="admin-topbar">
+    <h2>Tableau de bord</h2>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-box">
+        <div class="value">{{ stats.services }}</div>
+        <div class="label">Services</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ stats.portfolio }}</div>
+        <div class="label">Réalisations</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ stats.testimonials }}</div>
+        <div class="label">Témoignages</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ stats.messages_new }} / {{ stats.messages_total }}</div>
+        <div class="label">Nouvelles demandes / total</div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <p>Bienvenue dans le back-office. Utilisez le menu à gauche pour gérer les services, les réalisations
+    du portfolio, les témoignages clients, les demandes de contact et les coordonnées du site — sans
+    toucher au code.</p>
+</div>
+
+{% endblock %}

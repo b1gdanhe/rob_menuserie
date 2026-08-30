@@ -1,0 +1,56 @@
+{% extends 'admin/layout.twig' %}
+{% block title %}{{ service ? 'Modifier' : 'Nouveau' }} service{% endblock %}
+{% block content %}
+
+<div class="admin-topbar">
+    <h2>{{ service ? 'Modifier le service' : 'Nouveau service' }}</h2>
+    <a href="/admin/services" class="btn btn-outline">&larr; Retour</a>
+</div>
+
+<div class="admin-card">
+    <form class="admin-form" method="post"
+          action="{{ service ? '/admin/services/' ~ service.id ~ '/edit' : '/admin/services/new' }}"
+          enctype="multipart/form-data">
+        <input type="hidden" name="csrf_name" value="{{ csrf_name }}">
+        <input type="hidden" name="csrf_value" value="{{ csrf_value }}">
+
+        <div class="form-group">
+            <label>Titre *</label>
+            <input type="text" name="title" value="{{ service.title|default('') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Description *</label>
+            <textarea name="description" required>{{ service.description|default('') }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Icône (emoji, ex. 🍴)</label>
+            <input type="text" name="icon" value="{{ service.icon|default('') }}" maxlength="10">
+        </div>
+
+        <div class="form-group">
+            {% if service and service.image %}
+            <div class="current-image">
+                <img src="/uploads/portfolio/{{ service.image }}" alt="">
+            </div>
+            {% endif %}
+            <label>Image {{ service ? '(laisser vide pour conserver l\'actuelle)' : '*' }}</label>
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp" {{ service ? '' : 'required' }}>
+        </div>
+
+        <div class="form-group">
+            <label>Ordre d'affichage</label>
+            <input type="number" name="sort_order" value="{{ service.sort_order|default(0) }}">
+        </div>
+
+        <div class="form-group checkbox-row">
+            <input type="checkbox" id="active" name="active" value="1" {{ (service is null or service.active) ? 'checked' : '' }}>
+            <label for="active" style="margin:0;">Visible sur le site</label>
+        </div>
+
+        <button type="submit" class="btn">Enregistrer</button>
+    </form>
+</div>
+
+{% endblock %}

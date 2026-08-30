@@ -1,0 +1,123 @@
+<!-- ================= CONTACT ================= -->
+<section class="contact reveal" id="contact">
+
+    <div class="container">
+
+        <div class="contact-header">
+            <div class="section-badge">
+                <span class="badge-dot"></span>
+                <b>CONTACTEZ-NOUS</b>
+            </div>
+            <h2>Parlons de Votre <span>Projet</span></h2>
+            <p>Nous sommes à votre écoute pour concrétiser vos idées.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- LEFT -->
+            <div class="contact-left">
+
+                {% if settings.phone_1 or settings.phone_2 or settings.phone_3 %}
+                <div class="contact-card">
+                    <div class="contact-icon">&#128222;</div>
+                    <div>
+                        <h4>Téléphone</h4>
+                        <p>
+                            {% if settings.phone_1 %}{{ settings.phone_1 }}<br>{% endif %}
+                            {% if settings.phone_2 %}{{ settings.phone_2 }}<br>{% endif %}
+                            {% if settings.phone_3 %}{{ settings.phone_3 }}{% endif %}
+                        </p>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if settings.email %}
+                <div class="contact-card">
+                    <div class="contact-icon">&#9993;</div>
+                    <div>
+                        <h4>E-mail</h4>
+                        <p>{{ settings.email }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if settings.hours_weekdays or settings.hours_saturday %}
+                <div class="contact-card">
+                    <div class="contact-icon">&#128337;</div>
+                    <div>
+                        {% if settings.hours_weekdays %}<p>{{ settings.hours_weekdays }}</p>{% endif %}
+                        {% if settings.hours_saturday %}<p>{{ settings.hours_saturday }}</p>{% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if settings.address %}
+                <div class="map-card">
+                    <div class="map-icon">&#128205;</div>
+                    <p>{{ settings.address }}</p>
+                </div>
+                {% endif %}
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="contact-form">
+
+                <form id="contact-form" method="post" action="/contact">
+                    <input type="hidden" name="csrf_name" value="{{ csrf_name }}">
+                    <input type="hidden" name="csrf_value" value="{{ csrf_value }}">
+                    <input type="hidden" name="form_rendered_at" value="{{ "now"|date("U") }}">
+
+                    <!-- Piège anti-bot : champ invisible, doit rester vide -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Ne pas remplir</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom complet *</label>
+                            <input type="text" id="nom" name="name" placeholder="Votre nom" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Numéro *</label>
+                            <input type="text" id="numero" name="phone" placeholder="+ XX XX XX XX XX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>E-mail *</label>
+                        <input type="email" id="email" name="email" placeholder="votre@email.fr" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Type de projet</label>
+                        <select id="service" name="service_type">
+                            <option value="">Sélectionnez un service</option>
+                            <option>Cuisine</option>
+                            <option>Porte</option>
+                            <option>Escalier</option>
+                            <option>Mobilier</option>
+                            <option>Extérieur</option>
+                            <option>Objet d'art</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Décrivez votre projet *</label>
+                        <textarea id="message" name="message" placeholder="Décrivez vos besoins..." required></textarea>
+                    </div>
+
+                    <div class="form-feedback" id="contact-feedback" role="status"></div>
+
+                    <button type="submit" class="submit-btn">&#9992; Envoyer ma Demande</button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

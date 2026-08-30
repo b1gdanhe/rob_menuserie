@@ -1,0 +1,63 @@
+{% extends 'admin/layout.twig' %}
+{% block title %}{{ item ? 'Modifier' : 'Nouvelle' }} réalisation{% endblock %}
+{% block content %}
+
+<div class="admin-topbar">
+    <h2>{{ item ? 'Modifier la réalisation' : 'Nouvelle réalisation' }}</h2>
+    <a href="/admin/portfolio" class="btn btn-outline">&larr; Retour</a>
+</div>
+
+<div class="admin-card">
+    <form class="admin-form" method="post"
+          action="{{ item ? '/admin/portfolio/' ~ item.id ~ '/edit' : '/admin/portfolio/new' }}"
+          enctype="multipart/form-data">
+        <input type="hidden" name="csrf_name" value="{{ csrf_name }}">
+        <input type="hidden" name="csrf_value" value="{{ csrf_value }}">
+
+        <div class="form-group">
+            <label>Titre *</label>
+            <input type="text" name="title" value="{{ item.title|default('') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Catégorie *</label>
+            <select name="category" required>
+                <option value="">Sélectionnez...</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {{ item and item.category == cat ? 'selected' : '' }}>
+                    {{ categoryLabels[cat]|default(cat) }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Description *</label>
+            <textarea name="description" required>{{ item.description|default('') }}</textarea>
+        </div>
+
+        <div class="form-group">
+            {% if item and item.image %}
+            <div class="current-image">
+                <img src="/uploads/portfolio/{{ item.image }}" alt="">
+            </div>
+            {% endif %}
+            <label>Image {{ item ? '(laisser vide pour conserver l\'actuelle)' : '*' }}</label>
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp" {{ item ? '' : 'required' }}>
+        </div>
+
+        <div class="form-group">
+            <label>Ordre d'affichage</label>
+            <input type="number" name="sort_order" value="{{ item.sort_order|default(0) }}">
+        </div>
+
+        <div class="form-group checkbox-row">
+            <input type="checkbox" id="active" name="active" value="1" {{ (item is null or item.active) ? 'checked' : '' }}>
+            <label for="active" style="margin:0;">Visible sur le site</label>
+        </div>
+
+        <button type="submit" class="btn">Enregistrer</button>
+    </form>
+</div>
+
+{% endblock %}

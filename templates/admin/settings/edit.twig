@@ -1,0 +1,108 @@
+{% extends 'admin/layout.twig' %}
+{% block title %}Paramètres du site{% endblock %}
+{% block content %}
+
+<div class="admin-topbar">
+    <h2>Paramètres du site</h2>
+</div>
+
+<form class="admin-form" method="post" action="/admin/settings">
+    <input type="hidden" name="csrf_name" value="{{ csrf_name }}">
+    <input type="hidden" name="csrf_value" value="{{ csrf_value }}">
+
+    <div class="admin-card">
+        <h3 style="margin-bottom:16px;">Identité</h3>
+        <div class="form-group">
+            <label>Nom complet de l'entreprise (SEO, footer)</label>
+            <input type="text" name="company_name" value="{{ settings.company_name }}">
+        </div>
+        <div class="form-group">
+            <label>Logo texte — première partie</label>
+            <input type="text" name="brand_prefix" value="{{ settings.brand_prefix }}">
+        </div>
+        <div class="form-group">
+            <label>Logo texte — deuxième partie (mise en avant)</label>
+            <input type="text" name="brand_suffix" value="{{ settings.brand_suffix }}">
+        </div>
+        <div class="form-group">
+            <label>Accroche (sous le logo)</label>
+            <input type="text" name="tagline" value="{{ settings.tagline }}">
+        </div>
+        <div class="form-group">
+            <label>Année de création</label>
+            <input type="text" name="since_year" value="{{ settings.since_year }}">
+        </div>
+    </div>
+
+    <div class="admin-card">
+        <h3 style="margin-bottom:16px;">Coordonnées</h3>
+        <div class="form-group">
+            <label>Téléphone 1</label>
+            <input type="text" name="phone_1" value="{{ settings.phone_1 }}">
+        </div>
+        <div class="form-group">
+            <label>Téléphone 2</label>
+            <input type="text" name="phone_2" value="{{ settings.phone_2 }}">
+        </div>
+        <div class="form-group">
+            <label>Téléphone 3</label>
+            <input type="text" name="phone_3" value="{{ settings.phone_3 }}">
+        </div>
+        <div class="form-group">
+            <label>Numéro WhatsApp (format international sans + ni espaces, ex. 2290161428467)</label>
+            <input type="text" name="whatsapp_number" value="{{ settings.whatsapp_number }}">
+        </div>
+        <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" name="email" value="{{ settings.email }}">
+        </div>
+        <div class="form-group">
+            <label>Adresse</label>
+            <input type="text" name="address" value="{{ settings.address }}">
+        </div>
+        <div class="form-group">
+            <label>Horaires semaine</label>
+            <input type="text" name="hours_weekdays" value="{{ settings.hours_weekdays }}">
+        </div>
+        <div class="form-group">
+            <label>Horaires samedi</label>
+            <input type="text" name="hours_saturday" value="{{ settings.hours_saturday }}">
+        </div>
+    </div>
+
+    <div class="admin-card">
+        <h3 style="margin-bottom:16px;">Réseaux sociaux (laisser vide pour masquer l'icône)</h3>
+        <div class="form-group">
+            <label>Facebook (URL complète)</label>
+            <input type="text" name="social_facebook" value="{{ settings.social_facebook }}">
+        </div>
+        <div class="form-group">
+            <label>Instagram (URL complète)</label>
+            <input type="text" name="social_instagram" value="{{ settings.social_instagram }}">
+        </div>
+        <div class="form-group">
+            <label>Twitter / X (URL complète)</label>
+            <input type="text" name="social_twitter" value="{{ settings.social_twitter }}">
+        </div>
+    </div>
+
+    <div class="admin-card">
+        <h3 style="margin-bottom:16px;">Chiffres clés (page d'accueil)</h3>
+        <div class="form-group">
+            <label>Années d'expérience (ex. "30+")</label>
+            <input type="text" name="stat_years" value="{{ settings.stat_years }}">
+        </div>
+        <div class="form-group">
+            <label>Clients satisfaits (ex. "2000+")</label>
+            <input type="text" name="stat_clients" value="{{ settings.stat_clients }}">
+        </div>
+        <div class="form-group">
+            <label>Sur mesure (ex. "100%")</label>
+            <input type="text" name="stat_custom_percent" value="{{ settings.stat_custom_percent }}">
+        </div>
+    </div>
+
+    <button type="submit" class="btn">Enregistrer les paramètres</button>
+</form>
+
+{% endblock %}

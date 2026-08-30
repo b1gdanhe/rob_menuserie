@@ -1,0 +1,53 @@
+{% extends 'admin/layout.twig' %}
+{% block title %}Témoignages{% endblock %}
+{% block content %}
+
+<div class="admin-topbar">
+    <h2>Témoignages</h2>
+    <a href="/admin/testimonials/new" class="btn">+ Nouveau témoignage</a>
+</div>
+
+<div class="admin-card" style="padding:0;">
+    {% if testimonials is empty %}
+        <p class="empty-state">Aucun témoignage pour l'instant.</p>
+    {% else %}
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Note</th>
+                <th>Extrait</th>
+                <th>Statut</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for testimonial in testimonials %}
+            <tr>
+                <td>{{ testimonial.client_name }}<br><small>{{ testimonial.client_role }}</small></td>
+                <td>{{ testimonial.rating }}/5</td>
+                <td>{{ testimonial.content|slice(0, 60) }}{{ testimonial.content|length > 60 ? '…' : '' }}</td>
+                <td>
+                    {% if testimonial.active %}
+                        <span class="badge badge-active">Actif</span>
+                    {% else %}
+                        <span class="badge badge-inactive">Masqué</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/admin/testimonials/{{ testimonial.id }}/edit" class="btn btn-sm btn-outline">Modifier</a>
+                    <form method="post" action="/admin/testimonials/{{ testimonial.id }}/delete" style="display:inline;"
+                          onsubmit="return confirm('Supprimer ce témoignage ?');">
+                        <input type="hidden" name="csrf_name" value="{{ csrf_name }}">
+                        <input type="hidden" name="csrf_value" value="{{ csrf_value }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+{% endblock %}

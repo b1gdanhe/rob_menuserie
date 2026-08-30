@@ -1,0 +1,77 @@
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+    <div class="container footer-container">
+
+        <!-- Colonne 1 -->
+        <div class="footer-col footer-about">
+
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-tree"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>{{ settings.brand_prefix }}<span>{{ settings.brand_suffix }}</span></h2>
+                    <p>{{ settings.tagline }}</p>
+                </div>
+            </div>
+
+            <p>
+                Artisans menuisiers depuis {{ settings.since_year }}. Nous créons des pièces uniques
+                en bois noble pour sublimer votre intérieur avec passion et savoir-faire.
+            </p>
+
+            <div class="footer-socials">
+                {% if settings.social_facebook %}
+                <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                {% endif %}
+                {% if settings.social_twitter %}
+                <a href="{{ settings.social_twitter }}" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                {% endif %}
+                {% if settings.social_instagram %}
+                <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                {% endif %}
+                {% if settings.whatsapp_number %}
+                <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- Colonne 2 -->
+        <div class="footer-col">
+            <h3>Services</h3>
+            <ul>
+                {% for service in services %}
+                <li><a href="#services">{{ service.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Colonne 3 -->
+        <div class="footer-col">
+            <h3>Navigation</h3>
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Réalisations</a></li>
+                <li><a href="#testimonials">Témoignages</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Bas Footer -->
+    <div class="footer-bottom">
+        <div class="container footer-bottom-content">
+            <p>&copy; {{ "now"|date("Y") }} {{ settings.company_name }}. Tous droits réservés. Menuiserie artisanale béninoise.</p>
+            <div class="footer-links">
+                <a href="#">Mentions légales</a>
+                <a href="#">Confidentialité</a>
+            </div>
+        </div>
+    </div>
+
+</footer>

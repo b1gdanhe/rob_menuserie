@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ settings.company_name|default('RobMenuiserie') }} | Artisan menuisier sur mesure au Bénin{% endblock %}</title>
+
+    <meta name="description" content="Spécialiste en menuiserie sur mesure : cuisines, escaliers, meubles, portes et aménagement intérieur.">
+    <meta name="keywords" content="menuiserie, bois, meubles, cuisine, escalier, porte, artisan, Bénin">
+    <meta name="author" content="{{ settings.company_name|default('RobMenuiserie') }}">
+
+    <meta property="og:title" content="{{ settings.company_name|default('RobMenuiserie') }}">
+    <meta property="og:description" content="Création de cuisines, meubles, escaliers, portes et aménagements en bois sur mesure au Bénin.">
+    <meta property="og:image" content="/assets/images/hero5.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo.png">
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+{% if flash %}
+<div class="flash-message flash-{{ flash.type }}">{{ flash.message }}</div>
+{% endif %}
+
+{% block body %}{% endblock %}
+
+<script src="/assets/js/main.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

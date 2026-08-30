@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Back-office{% endblock %} — {{ settings.company_name|default('RobMenuiserie') }}</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+
+    <aside class="admin-sidebar">
+        <h1>Rob<span>Menuiserie</span><br><small style="font-size:.7rem;opacity:.7;">Back-office</small></h1>
+        <nav>
+            <a href="/admin" class="{{ active == 'dashboard' ? 'active' : '' }}">Tableau de bord</a>
+            <a href="/admin/services" class="{{ active == 'services' ? 'active' : '' }}">Services</a>
+            <a href="/admin/portfolio" class="{{ active == 'portfolio' ? 'active' : '' }}">Réalisations</a>
+            <a href="/admin/testimonials" class="{{ active == 'testimonials' ? 'active' : '' }}">Témoignages</a>
+            <a href="/admin/messages" class="{{ active == 'messages' ? 'active' : '' }}">Demandes de contact</a>
+            <a href="/admin/settings" class="{{ active == 'settings' ? 'active' : '' }}">Paramètres du site</a>
+            <a href="/admin/change-password" class="{{ active == 'change-password' ? 'active' : '' }}">Changer le mot de passe</a>
+            <a href="/" target="_blank">Voir le site &#8599;</a>
+        </nav>
+        <form class="logout-form" method="post" action="/admin/logout">
+            <input type="hidden" name="csrf_name" value="{{ csrf_name }}">
+            <input type="hidden" name="csrf_value" value="{{ csrf_value }}">
+            <button type="submit" class="btn btn-outline" style="width:100%;background:transparent;color:#e8ddc9;border-color:rgba(255,255,255,.2);">
+                Déconnexion ({{ current_admin }})
+            </button>
+        </form>
+    </aside>
+
+    <main class="admin-main">
+        {% if flash %}
+        <div class="alert alert-{{ flash.type }}">{{ flash.message }}</div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>
